@@ -20,3 +20,5 @@ Monthly and six-month reflections are saved in backups alongside weekly logs, wi
 The no-script preview shows the fictional goal plans without functional tracking controls. Open the file in a full browser for interactive checking and persistence.
 
 The 2027 journey shows elapsed calendar time (separate from earned progress) along an accurately spaced month timeline. Updates on open, at local midnight, and when returning to the page.
+
+Home is a navigation hub. Use Today for the consolidated date-based checklist, goals for focused milestones and evidence, and Reviews for reflections. Carry-forward practice appears in Today; it is recorded only on the actual date completed. Goal cards’ historic day cells open the matching daily checklist rather than recording a second completion.
