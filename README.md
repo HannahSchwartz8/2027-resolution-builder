@@ -1,14 +1,46 @@
 # Small Steps
 A private, local-first goal dashboard starter. No AI API, dependencies, subscriptions, account, or build step. Start with a short guided conversation and a plan you can actually keep, then track your own evidence, habits and milestones.
-## Quick start
-1. Download this repository as a ZIP and unzip it. Double-click index.html to explore the fictional demo. For consistent browser storage, use Python if available: run `python -m http.server 8080` in the folder, then open http://localhost:8080. Browser storage on file:// varies; export backups.
-2. With a compatible AI assistant, provide the repository link or upload the ZIP and paste KICKOFF.md into its chat. Not every agent can open links, read repositories or edit files. If it cannot, provide AGENTS.md, KICKOFF.md and schema.json. Ask it to give you JSON to save as a .json file. The chat is the primary interview: ten core questions in conversation with your chosen agent. You approve the summary first; then the agent builds your personalized plan. If it supports owner-only private hosting, it can offer to create your own private website; review its audience and expressly approve deployment before any data is hosted. If it cannot host privately, use a self-contained HTML or local dashboard instead. No new paid provider, account, or keys are required by this starter.
-3. Click Import plan or backup in the dashboard, and select that JSON. Alternatively click Create my plan to fill a local guided worksheet (up to three goals).
-4. Use the Daily check-in date picker and week dots to log each action on the actual date it happened. Daily and flexible weekly actions share the same log as the weekly cards, so tapping either place never double-counts. Undo an accidental check anytime. Log check-ins, mark completed milestones, enter actual measurements, record qualitative evidence on individual goals, and reflect. Save monthly accountability reflections and June/December six-month check-ins in the separate accountability section. Navigate each check-in period to revisit past reflections; the dashboard highlights overdue and saved periods. Download the optional .ics file and import it into your chosen calendar for reminders (your calendar’s reminder behavior may vary). Return to the current week to start fresh; previous weeks remain available. Each action checkbox records a day, not a claim of achieving your goal.
+## Start here: one prompt, no coding required
+
+**Copy the text below into your preferred AI assistant (one that can read or edit files).** It will guide you through ten questions, one at a time, before you approve your plan.
+
+```text
+Help me create my own 2027 goal dashboard using Small Steps:
+https://github.com/HannahSchwartz8/small-steps-2027
+
+Read KICKOFF.md, AGENTS.md, README.md and schema.json from this repository.
+Guide me through the ten coaching questions one at a time, offer realistic
+suggestions, summarize my plan, and wait for my approval before building it.
+Help me make a personalized dashboard I can use. If private website hosting
+is available, explain the privacy settings and ask before deploying; otherwise
+give me a self-contained HTML dashboard or JSON I can import locally.
+If you cannot read the repository link, ask me to upload the ZIP or paste
+the starter files. Do not publish my personal goals or logs.
+```
+
+**Your three steps**
+1. Open your AI assistant and paste the prompt. Answer its questions and approve the plan.
+2. Ask it for the dashboard file or a JSON plan. A private website is optional, not guaranteed. The starter itself requires no paid tools, new account, or API key; your chosen assistant may have its own access or limits.
+3. Use your dashboard every day, track actual actions and evidence, and enjoy your own progress.
+
+### Can't open the link? No problem.
+
+- On this GitHub page, click **Code → Download ZIP** (or [download the starter ZIP](https://github.com/HannahSchwartz8/small-steps-2027/archive/refs/heads/main.zip)). Extract it.
+- Upload the ZIP to your AI assistant if it supports file uploads. Otherwise open [KICKOFF.md](KICKOFF.md), copy its entire prompt into the chat, and provide [AGENTS.md](AGENTS.md), [schema.json](schema.json), and any other source files the assistant needs. If it cannot write files, ask for the JSON plan in a code block; save it as a .json file.
+- To use that plan, open the extracted **index.html** in a real browser and choose **Import plan or backup**. No installation is needed. For more consistent storage, if Python is already installed, run `python -m http.server 8080` from that folder and open http://localhost:8080. Keep backups; file:// and phone behavior vary.
+
+### Prefer to skip AI?
+
+Open the extracted **index.html** and select **Create my plan**. The built-in worksheet helps you set up to three goals. The included example goals are fictional.
+
+## Make it a habit
+
+Use Today and the date picker to log actions on the date they happened. Daily and weekly views share one log so checks never double-count. Undo mistakes anytime. Each action tick represents a completed action, not achievement of the entire goal. Record milestones, measurements, and qualitative evidence; use Check-ins for monthly and six-month reflections. Download the optional calendar file and import it into your own calendar if wanted. Nothing is scheduled or synced automatically.
+
 ## Privacy
 Your personal plan and check-ins are kept in browser local storage. The demo config is fictional and in the repo; your personal configuration and exported backups should NOT be committed or posted publicly. Backups contain private data, so keep them somewhere safe. Valid imports require confirmation before replacing a personal dashboard, and invalid imports leave it unchanged. The browser does not sync devices or send reminders itself; clearing site data can erase local records. Use backups to transfer your own data. No tracking, third-party services, public deployment or keys. A repository link does not automatically give every AI agent access. If you choose to share detailed personal goals with a third-party assistant you are subject to its privacy terms.
 ## Validate
-Run `node --test tests/engine.test.js` with Node.js (no installation beyond Node). The dashboard itself needs no Node or Python to run.
+Run `node --test tests/engine.test.js tests/daily-smoke.test.js` with Node.js (no installation beyond Node). The dashboard itself needs no Node or Python to run.
 
 ## Prototype limitations
 The AI interview is supplied as portable instructions; it is not an embedded chatbot. The offline worksheet groups related questions and offers theme colors determined locally from your descriptive words. The starter supports up to three goals and three actions per goal. A busy-week minimum and optional stretch are guidance; only the explicit weekly target and recorded actions are counted. The demo uses fictional data. Enable a local server where available; file:// browser behavior may differ, and mobile opening of local HTML depends on the phone OS.
@@ -22,3 +54,7 @@ The no-script preview shows the fictional goal plans without functional tracking
 The 2027 journey shows elapsed calendar time (separate from earned progress) along an accurately spaced month timeline. Updates on open, at local midnight, and when returning to the page.
 
 Home is a navigation hub. Use Today for the consolidated date-based checklist, goals for focused milestones and evidence, and Check-ins for reflections. Carry-forward practice appears in Today; it is recorded only on the actual date completed. Goal cards’ historic day cells open the matching daily checklist rather than recording a second completion.
+
+---
+
+Created by **Hannah Schwartz**. © 2026 Hannah Schwartz. Released under the [MIT License](LICENSE); free to use, adapt and share while keeping the copyright and license notices.

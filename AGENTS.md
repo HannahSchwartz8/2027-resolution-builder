@@ -4,3 +4,5 @@ Start by reading KICKOFF.md. This is a public-safe template, not a personal plan
 Preserve dated Daily check-in and weekly action logs as the same source of truth. Never invent completion dates, counts, or personal metrics.
 
 After plan approval, offer an owner-only personalized site only if the agent can verify private hosting and the user expressly approves deployment. Verify audience before and after deployment; no public sharing, paid provider, new account or keys. Otherwise deliver an offline standalone personalized HTML/local dashboard. Never put personal data in the starter GitHub repository.
+
+Preserve the template's MIT copyright and license notices when redistributing copies or substantial portions. The creator credit identifies the template, not the user's personal goals or plan.
