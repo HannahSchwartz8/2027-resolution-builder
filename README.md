@@ -1,12 +1,12 @@
-# Small Steps
+# 2027 Resolution Builder
 A private, local-first goal dashboard starter. No AI API, dependencies, subscriptions, account, or build step. Start with a short guided conversation and a plan you can actually keep, then track your own evidence, habits and milestones.
 ## Start here: one prompt, no coding required
 
 **Copy the text below into your preferred AI assistant (one that can read or edit files).** It will guide you through ten questions, one at a time, before you approve your plan.
 
 ```text
-Help me create my own 2027 goal dashboard using Small Steps:
-https://github.com/HannahSchwartz8/small-steps-2027
+Help me create my own goal dashboard using 2027 Resolution Builder:
+https://github.com/HannahSchwartz8/2027-resolution-builder
 
 Read KICKOFF.md, AGENTS.md, README.md and schema.json from this repository.
 Guide me through the ten coaching questions one at a time, offer realistic
@@ -25,7 +25,7 @@ the starter files. Do not publish my personal goals or logs.
 
 ### Can't open the link? No problem.
 
-- On this GitHub page, click **Code → Download ZIP** (or [download the starter ZIP](https://github.com/HannahSchwartz8/small-steps-2027/archive/refs/heads/main.zip)). Extract it.
+- On this GitHub page, click **Code → Download ZIP** (or [download the starter ZIP](https://github.com/HannahSchwartz8/2027-resolution-builder/archive/refs/heads/main.zip)). Extract it.
 - Upload the ZIP to your AI assistant if it supports file uploads. Otherwise open [KICKOFF.md](KICKOFF.md), copy its entire prompt into the chat, and provide [AGENTS.md](AGENTS.md), [schema.json](schema.json), and any other source files the assistant needs. If it cannot write files, ask for the JSON plan in a code block; save it as a .json file.
 - To use that plan, open the extracted **index.html** in a real browser and choose **Import plan or backup**. No installation is needed. For more consistent storage, if Python is already installed, run `python -m http.server 8080` from that folder and open http://localhost:8080. Keep backups; file:// and phone behavior vary.
 
