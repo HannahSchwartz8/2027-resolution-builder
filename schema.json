@@ -120,6 +120,16 @@
           },
           "stretch": {
             "type": "string"
+          },
+          "monthlyEvidence": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Agreed evidence of meaningful progress at the end of a typical month; quantitative or qualitative. Optional for legacy plans."
+          },
+          "juneEvidence": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Agreed evidence of meaningful progress at June 30; quantitative or qualitative. Optional for legacy plans."
           }
         }
       }
@@ -143,6 +153,16 @@
         "sunrise",
         "ocean"
       ]
+    },
+    "signatureColor": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Named signature color corresponding to the actual chosen palette. Optional."
+    },
+    "themeRationale": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "One or two sentences connecting the named color and palette to the person’s three words and goals. Optional."
     }
   }
 }
