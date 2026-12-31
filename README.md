@@ -2,15 +2,18 @@
 A private, local-first goal dashboard starter. No AI API, dependencies, subscriptions, account, or build step. Start with a short guided conversation and a plan you can actually keep, then track your own evidence, habits and milestones.
 ## Start here: one prompt, no coding required
 
-**Copy the text below into your preferred AI assistant (one that can read or edit files).** It will guide you through ten questions, one at a time, before you approve your plan.
+**Copy the text below into your preferred AI assistant (one that can read or edit files).** Choose a guided ten-question quiz or paste up to three goals you already have; your assistant will suggest actions and milestones before you approve your plan.
 
 ```text
 Help me create my own goal dashboard using 2027 Resolution Builder:
 https://github.com/HannahSchwartz8/2027-resolution-builder
 
 Read KICKOFF.md, AGENTS.md, README.md and schema.json from this repository.
-Guide me through the ten coaching questions one at a time, offer realistic
-suggestions, summarize my plan, and wait for my approval before building it.
+Offer me a guided quiz or an I already know my goals route. For the guided
+quiz, ask the ten questions one at a time. For existing goals, let me paste up
+to three; suggest realistic actions, schedules, fallback and milestones without
+repeating discovery. Offer optional 2026 reflection before theme, summarize
+the plan, and wait for my approval before building it.
 Help me make a personalized dashboard I can use. If private website hosting
 is available, explain the privacy settings and ask before deploying; otherwise
 give me a self-contained HTML dashboard or JSON I can import locally.
@@ -19,7 +22,7 @@ the starter files. Do not publish my personal goals or logs.
 ```
 
 **Your three steps**
-1. Open your AI assistant and paste the prompt. Answer its questions and approve the plan.
+1. Open your AI assistant and paste the prompt. Choose your route, agree on the actionable plan, then approve it.
 2. Ask it for the dashboard file or a JSON plan. A private website is optional, not guaranteed. The starter itself requires no paid tools, new account, or API key; your chosen assistant may have its own access or limits.
 3. Use your dashboard every day, track actual actions and evidence, and enjoy your own progress.
 
@@ -31,7 +34,7 @@ the starter files. Do not publish my personal goals or logs.
 
 ### Prefer to skip AI?
 
-Open the extracted **index.html** and select **Create my plan**. The built-in worksheet helps you set up to three goals. The included example goals are fictional.
+Open the extracted **index.html** and select **Create my plan**. Choose the guided worksheet, or paste up to three known goals to prefill their titles and complete the action plan. The offline worksheet uses examples rather than AI-generated advice. The included example goals are fictional.
 
 ## Make it a habit
 
@@ -43,9 +46,9 @@ Your personal plan and check-ins are kept in browser local storage. The demo con
 Run `node --test tests/engine.test.js tests/daily-smoke.test.js` with Node.js (no installation beyond Node). The dashboard itself needs no Node or Python to run.
 
 ## Prototype limitations
-The AI interview is supplied as portable instructions; it is not an embedded chatbot. The interview asks how progress will look at the end of a typical month and then, as an unnumbered Q9 follow-up, at June 30. Evidence can be qualitative. Q10 asks for three words, then your AI assistant recommends one named signature color with accessible complements, explains why the choice connects to your words and goals, and offers refinement. The offline worksheet makes the equivalent local suggestion from the supported forest green, deep plum and slate blue palettes; custom styling requires an actual accessible palette change, not merely a color name. The starter supports up to three goals and three actions per goal. A busy-week minimum and optional stretch are guidance; only the explicit weekly target and recorded actions are counted. The demo uses fictional data. Enable a local server where available; file:// browser behavior may differ, and mobile opening of local HTML depends on the phone OS.
+The AI interview is supplied as portable instructions; it is not an embedded chatbot. The interview asks how progress will look at the end of a typical month and then, as an unnumbered Q8 follow-up, at June 30. Evidence can be qualitative. Q10 asks for three words, then your AI assistant recommends one named signature color with accessible complements, explains why the choice connects to your words and goals, and offers refinement. The offline worksheet makes the equivalent local suggestion from the supported forest green, deep plum and slate blue palettes; custom styling requires an actual accessible palette change, not merely a color name. The starter supports up to three goals and three actions per goal. A busy-week minimum and optional stretch are guidance; only the explicit weekly target and recorded actions are counted. The demo uses fictional data. Enable a local server where available; file:// browser behavior may differ, and mobile opening of local HTML depends on the phone OS.
 
-The first coaching step looks backward to 2026, then translates that lesson into a small actionable carry-forward practice. The dashboard integrates this practice directly into Today, not a separate section; weekly reflections preserve the lesson. Older configurations with an identity field remain compatible.
+An optional reflection near the end of coaching looks backward to 2026, then translates that lesson into a small actionable carry-forward practice if desired. The dashboard integrates this practice directly into Today, not a separate section; weekly reflections preserve the lesson. Older configurations with an identity field remain compatible.
 
 Monthly and six-month reflections are saved in backups alongside weekly logs, with legacy backups remaining compatible. The optional calendar file includes generic all-day review events only, without private goals or answers. Review reminders cover calendar year 2027.
 
