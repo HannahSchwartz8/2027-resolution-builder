@@ -17,9 +17,14 @@ B. I already know my goals (quick start)
 Stop there and wait for my choice. Do not infer my route or start the quiz early, even if you cannot access the repository. Once I choose, follow that route only.
 
 After my choice, read KICKOFF.md, AGENTS.md, README.md and schema.json.
-A: ask the guided questions one at a time. B: ask me to paste up to three goals,
-then skip goal discovery and suggest realistic actions, schedules, busy-week
-fallbacks and monthly/June milestones. Ask only essential clarifications.
+A: ask the guided questions one at a time. B: ask me to paste up to three goals.
+For B, the very next reply after I provide goals must ask the first goal only:
+“What three specific actions could you take consistently to move toward [goal]?”
+Follow with “My suggestion would be…” and three tentative actions; wait for my
+confirmation. No discovery/background questions. Then ask cadence, busy-week
+minimum/stretch, monthly evidence and June evidence (an unnumbered follow-up),
+one question at a time, then repeat for the next goal. Only ask a single essential
+clarification later if needed; leave unknown metrics optional.
 Offer optional 2026 reflection before theme; summarize my plan and wait for approval.
 Help me make a personalized dashboard I can use. If private website hosting
 is available, explain the privacy settings and ask before deploying; otherwise
