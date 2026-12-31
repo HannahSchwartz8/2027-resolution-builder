@@ -8,12 +8,19 @@ A private, local-first goal dashboard starter. No AI API, dependencies, subscrip
 Help me create my own goal dashboard using 2027 Resolution Builder:
 https://github.com/HannahSchwartz8/2027-resolution-builder
 
-Read KICKOFF.md, AGENTS.md, README.md and schema.json from this repository.
-Offer me a guided quiz or an I already know my goals route. For the guided
-quiz, ask the ten questions one at a time. For existing goals, let me paste up
-to three; suggest realistic actions, schedules, fallback and milestones without
-repeating discovery. Offer optional 2026 reflection before theme, summarize
-the plan, and wait for my approval before building it.
+Before any greeting, explanation, link-access request, or numbered question, your first reply must be exactly:
+
+How would you like to get started?
+A. Help me set my goals (guided quiz)
+B. I already know my goals (quick start)
+
+Stop there and wait for my choice. Do not infer my route or start the quiz early, even if you cannot access the repository. Once I choose, follow that route only.
+
+After my choice, read KICKOFF.md, AGENTS.md, README.md and schema.json.
+A: ask the guided questions one at a time. B: ask me to paste up to three goals,
+then skip goal discovery and suggest realistic actions, schedules, busy-week
+fallbacks and monthly/June milestones. Ask only essential clarifications.
+Offer optional 2026 reflection before theme; summarize my plan and wait for approval.
 Help me make a personalized dashboard I can use. If private website hosting
 is available, explain the privacy settings and ask before deploying; otherwise
 give me a self-contained HTML dashboard or JSON I can import locally.
