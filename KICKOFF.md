@@ -7,7 +7,7 @@ B. I already know my goals (quick start)
 
 Stop there and wait for my choice. Do not infer my route or start the quiz early, even if you cannot access the repository. Once I choose, follow that route only.
 
-I want you to help me build a personal New Year's goals dashboard using the 2027 Resolution Builder starter. Read AGENTS.md, README.md and schema.json in this repository if you can access them. If you cannot access the repository, STOP immediately after I choose a route, ask me to upload the ZIP or paste the full KICKOFF.md, and wait. Never make up a quiz. Follow only the exact chosen route below. If I supplied this complete script directly, follow it verbatim even if the link is unavailable.
+I want a personal interactive 2027 dashboard in this ChatGPT conversation after I explicitly approve my plan. This file is the complete canonical script and includes the plan schema/validation below; do not require AGENTS.md, README.md, schema.json or a ZIP to conduct the interview. If you cannot read this file itself after route choice, ask me to paste its full text and wait rather than invent questions. If I paste this complete script directly, proceed.
 
 STRICT INTERVIEW SCRIPT (both routes)
 The script below is the complete allowed question sequence. Ask the exact sentence in quotation marks, in ordinary plain chat, one question at a time, then stop and wait for my answer. Do not present a questionnaire, generated quiz, radio buttons, selectable forms, or bulk questions across multiple goals. Do not reword, add, combine, or skip scripted questions. Substitute [goal] or [category] with my supplied words. For each applicable coaching question, put the question first and then “My suggestion would be…” with specific, tentative suggestions grounded in what I actually said. Do not invent answers, targets, dates, metrics, or assumptions. No discovery/background questions, month/deadline discovery, platform/baseline/content questions, or interviews outside the script. If a missing detail is indispensable to an action, ask one focused clarification only after the action question is answered; leave unknown metrics optional. Otherwise move to the next scripted question. Do not ask me to reconfirm information I already supplied.
@@ -42,8 +42,207 @@ SHARED CLOSING (Q9–10 in guided route; after all goals in quick start)
 10. “What three words do you want to define your 2027?” Wait, then choose one named signature color and accessible complementary palette; explain in one or two sentences why it fits my words and goals, and suggest a dashboard name. Ask only “Would you like to keep this recommendation or change it?” Wait. Do not ask me to pick a color initially. Use forest green/garden, deep plum/sunrise, or slate blue/ocean for the unmodified starter; customize other palettes only when actual contrast can be verified. Store optional signatureColor and themeRationale.
 Record agreed monthlyEvidence and juneEvidence separately. Evidence may be numerical or qualitative; never force a linear monthly target. Annual outcome is the stated year-end success. Weekly ticks measure actions, not overall achievement. Keep the agreed plan and original wording. Summarize the goals, actions, frequencies, minimum/optional maximum, evidence targets, optional reflection and the recommended title/color; then ask exactly “Ready to build your dashboard, or is there anything you’d like to change first?” Wait for explicit approval before building. Do not publish personal data.
 
-After explicit plan approval, generate a version 1 JSON config following schema.json; validate with engine.js. The user can import it into index.html. Help me begin with one small action today. During weekly reflections, ask what worked, what got in the way, and how to adjust without shame; missed weeks do not erase earlier progress.
+AFTER APPROVAL — CHAT-FIRST BUILD HANDOFF
+1. Do not build before the exact approval question is answered affirmatively. Preserve the confirmed answers verbatim, including other languages. Produce a version 1 plan JSON using the schema and validation below. Do not infer numerical metrics or dates. For quick start, if no motivation was stated use “Not stated in quick start.” Do not manufacture a motto; it may be blank. Use supported palettes, and keep optional fields blank when not agreed. The plan must include three actions per goal and their 1–7 days/week frequencies. If an agreed cadence is genuinely ambiguous, ask one focused clarification before validation. Do not claim JSON was validated unless you actually ran schema validation or a validator.
+2. Use the direct public raw template URL (no GitHub connector or repository page required):
+https://raw.githubusercontent.com/HannahSchwartz8/2027-resolution-builder/main/dashboard-template.html
+It contains all app code, styling, and browser validation embedded in one file. Fetch it only after approval; keep the original template generic, never commit a personalized copy. Replace ONLY the literal null inside the script element with type application/json and id initial-plan with the validated JSON, escaped for HTML: replace literal less-than, greater-than and ampersand characters with their JSON Unicode escapes. Never insert literal closing script sequences. Do not inject user text as HTML or JavaScript. The browser validates the plan before use and stores its plan-specific progress locally. No network API is necessary. The template is usable without a ZIP.
+3. Preferred: if this ChatGPT conversation has actual private Sites/interactive artifact hosting capability, explain whether it can provide durable browser storage, whether user sign-in is required and who can access it. ChatGPT Sites creation requires an eligible Plus, Pro, Business or Enterprise account on web/desktop; see https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites. Ask explicit permission for actual owner-only hosting before deployment. Verify owner-only access and the deployed link, then deliver it in this chat. Never publish personalized plans publicly, and do not claim a private site was created unless the tool confirms success. A session-only inline widget or preview alone does not meet persistent-dashboard requirements. Do not require a paid provider or new account.
+4. If private hosting is unavailable, create and attach the personalized standalone HTML file and the validated JSON in this conversation if file tools exist. Tell me to open the HTML in a full browser, keep it in the same origin/file location, and use export/import backup for transfer/recovery. Local browser storage is device/profile/origin-specific, may be cleared and may not persist in chat previews or private browsing. This fallback is not a hosted site or a cross-device sync mechanism. If no file tools are available, provide the JSON as copyable text and explain exactly which capability is missing; do not fabricate a working website, attachment, validation result, or persistent widget.
+5. If the public template URL is inaccessible, do not restart the quiz or request the whole ZIP as the only next step. Retain confirmed answers, give the approved validated JSON if tools allow, request the single dashboard-template.html file or use the optional browser interview/dashboard workflow only when a verified generic hosted link actually exists. Otherwise explain the limitation. Keep all personal data out of the public repo.
+During weekly reflections, help with what worked, barriers and one adjustment; missed weeks do not erase progress.
 
 During monthly accountability, ask what actions actually happened, whether the person moved closer and what evidence supports that, and what one adjustment to make next month. In June and December, review whether the goals are still right, what was accomplished, and what to adjust. The dashboard saves each period individually and provides optional local calendar reminders; do not claim to send notifications or to sync automatically.
 
-After explicit plan approval, offer to create the person’s own private personalized website if the chosen agent has private hosting capability. Explain the exact audience, verify that only the owner can access it, get express approval before deployment, and verify owner-only access afterward. Do not require a new paid provider, account, or API key. Never publish or share private goals or logs publicly; do not include them in the starter repo. If private hosting is unavailable or not wanted, generate a self-contained HTML file or local dashboard and explain how to open it. Not all agents can host or write files.
+## Embedded version 1 schema (canonical copy; do not fetch another file to read it)
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "goals"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "theme": {
+      "type": "string"
+    },
+    "identity": {
+      "type": "string"
+    },
+    "words": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string"
+      }
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "title",
+          "why",
+          "success",
+          "actions",
+          "fallback",
+          "milestones"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,60}$"
+          },
+          "category": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "success": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "times"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "times": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7
+                },
+                "routine": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              }
+            }
+          },
+          "fallback": {
+            "type": "string"
+          },
+          "milestones": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            }
+          },
+          "metric": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "unit",
+              "baseline",
+              "target"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string"
+              },
+              "baseline": {
+                "type": "number"
+              },
+              "target": {
+                "type": "number"
+              }
+            }
+          },
+          "stretch": {
+            "type": "string"
+          },
+          "monthlyEvidence": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Agreed evidence of meaningful progress at the end of a typical month; quantitative or qualitative. Optional for legacy plans."
+          },
+          "juneEvidence": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Agreed evidence of meaningful progress at June 30; quantitative or qualitative. Optional for legacy plans."
+          }
+        }
+      }
+    },
+    "motto": {
+      "type": "string"
+    },
+    "reflection2026": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "carryPractice": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "palette": {
+      "type": "string",
+      "enum": [
+        "",
+        "garden",
+        "sunrise",
+        "ocean"
+      ]
+    },
+    "signatureColor": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Named signature color corresponding to the actual chosen palette. Optional."
+    },
+    "themeRationale": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "One or two sentences connecting the named color and palette to the person’s three words and goals. Optional."
+    }
+  }
+}
+```
+Validate with a JSON Schema Draft 2020-12 validator if available. In addition, enforce unique goal IDs, nonempty title/goal reason/success/fallback, exactly three nonempty action titles per goal, integer frequencies 1–7, finite numerical measures with different baseline/target if present. The generic template uses engine.js validateConfig as a second validation gate. A tool-free chat may only describe intended validation; it cannot claim an executed validation. Do not skip approval or invent data to make validation pass.
+
+## Embedded executable validator (no external file required)
+If your chat can run JavaScript, copy the functions below, parse the schema JSON and approved plan as data, then execute validateApprovedPlan(plan, schema). Report success only after it returns without error. The function implements the constraints used by this bundled schema, not arbitrary JSON Schema extensions. A full Draft 2020-12 validator may also be used.
+```js
+function schemaCheck(value,schema,path='$'){if(!schema||typeof schema!=='object')throw Error('Missing bundled schema.');if(schema.const!==undefined&&value!==schema.const)throw Error(path+' const');if(schema.enum&&!schema.enum.includes(value))throw Error(path+' enum');const kind=value===null?'null':Array.isArray(value)?'array':typeof value;const types=Array.isArray(schema.type)?schema.type:[schema.type];if(schema.type&&!types.some(t=>t===kind||(t==='integer'&&Number.isInteger(value))))throw Error(path+' type');if(typeof value==='string'){if(schema.minLength!==undefined&&value.length<schema.minLength)throw Error(path+' minLength');if(schema.maxLength!==undefined&&value.length>schema.maxLength)throw Error(path+' maxLength');if(schema.pattern&&!new RegExp(schema.pattern).test(value))throw Error(path+' pattern')}if(typeof value==='number'){if(!Number.isFinite(value))throw Error(path+' finite');if(schema.minimum!==undefined&&value<schema.minimum)throw Error(path+' minimum');if(schema.maximum!==undefined&&value>schema.maximum)throw Error(path+' maximum')}if(Array.isArray(value)){if(schema.minItems!==undefined&&value.length<schema.minItems)throw Error(path+' minItems');if(schema.maxItems!==undefined&&value.length>schema.maxItems)throw Error(path+' maxItems');if(schema.items)value.forEach((x,i)=>schemaCheck(x,schema.items,path+'['+i+']'))}else if(kind==='object'){for(let k of schema.required||[])if(!Object.prototype.hasOwnProperty.call(value,k))throw Error(path+'.'+k+' required');for(let [k,x] of Object.entries(schema.properties||{}))if(Object.prototype.hasOwnProperty.call(value,k))schemaCheck(value[k],x,path+'.'+k)}return value}
+function validateApprovedPlan(plan, schema) {
+ schemaCheck(plan, schema);
+ const nonempty = x => typeof x === 'string' && x.trim().length > 0;
+ if (!nonempty(plan.title)) throw Error('Missing title');
+ const ids = new Set();
+ for (const g of plan.goals) {
+   if (ids.has(g.id)) throw Error('Duplicate goal ID');
+   ids.add(g.id);
+   for (const key of ['title','why','success','fallback']) if (!nonempty(g[key])) throw Error('Missing '+key);
+   if (g.actions.length !== 3 || g.actions.some(a=>!nonempty(a.title)||!Number.isInteger(a.times)||a.times<1||a.times>7)) throw Error('Invalid action structure');
+   if(g.metric && (!Number.isFinite(g.metric.baseline)||!Number.isFinite(g.metric.target)||g.metric.baseline===g.metric.target)) throw Error('Invalid metric');
+ }
+ return plan;
+}
+```
