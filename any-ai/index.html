@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Resolution Builder</title>
+<meta name="description" content="Plan your 2027 goals with any AI chat, then track them on your own dashboard.">
+<meta property="og:title" content="2027 Resolution Builder">
+<meta property="og:description" content="Plan your 2027 goals with any AI chat, then track them on your own dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hannahschwartz8.github.io/2027-resolution-builder/any-ai/">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{max-width:720px}
+h1{font-size:clamp(36px,9vw,60px)}
+a.button{text-decoration:none}
+.reflection h2{font-size:28px}
+.wide{width:100%;min-height:54px;font-size:18px}
+#guide{height:220px;font-size:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650}
+#copyStatus{min-height:24px;font-weight:650}
+li{margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">2027 Resolutions</div></header>
+<section class="hero">
+<span class="eyebrow">YOUR YEAR, YOUR WAY</span>
+<h1>2027 Resolution Builder</h1>
+<p>Answer a few questions in an AI chat. Get a dashboard to track your goals all year.</p>
+</section>
+<section class="reflection">
+<span class="eyebrow">STEP 1</span>
+<h2>Plan your goals</h2>
+<p>Copy the prompt, paste it into a new ChatGPT or Claude chat, and answer one question at a time. At the end, the AI gives you a plan code.</p>
+<button id="copy" class="primary wide" type="button">Copy the prompt</button>
+<p id="copyStatus" role="status"></p>
+<details id="guideBox"><summary>See the prompt</summary><textarea id="guide" readonly aria-label="Prompt to paste into an AI chat"></textarea></details>
+<noscript><p><a href="year-goals-any-ai.md">Open the prompt</a> and copy all of it.</p></noscript>
+</section>
+<section class="reflection">
+<span class="eyebrow">STEP 2</span>
+<h2>Build your dashboard</h2>
+<p>Open your dashboard, paste in the plan code, and choose <strong>Build my dashboard</strong>.</p>
+<a class="button primary wide" href="dashboard.html">Open my dashboard</a>
+</section>
+<section class="reflection">
+<h2>Keep your progress safe</h2>
+<ul>
+<li><strong>Coming from LinkedIn?</strong> Open this page in Safari or Chrome first. LinkedIn's built-in browser may not keep your progress.</li>
+<li><strong>On iPhone:</strong> open your dashboard in Safari and add it to your Home Screen <em>before</em> you paste the code. Then always open it from that icon. Safari can clear a site's saved data if you don't visit for a week.</li>
+<li><strong>Use one device.</strong> Progress doesn't sync. To switch, use <strong>Backup</strong> in the dashboard, then <strong>Import plan or backup</strong> on the other device.</li>
+</ul>
+<small>Your dashboard and check-ins stay in your browser and aren't sent to this site's owner. What you type in the AI chat is covered by that AI company's privacy policy.</small>
+</section>
+<footer>&copy; 2026 Hannah Schwartz · MIT License</footer>
+</main>
+<script>
+const box=document.getElementById('guide'),say=m=>{document.getElementById('copyStatus').textContent=m};
+// Loaded up front because phones only allow copying directly inside a tap.
+const load=()=>fetch('year-goals-any-ai.md').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{box.value=t}).catch(()=>{});
+load();
+document.getElementById('copy').onclick=async()=>{
+  if(!box.value){say('The prompt is still loading. Check your connection and tap again.');load();return}
+  try{await navigator.clipboard.writeText(box.value);say('Copied. Now paste it into a new AI chat.')}
+  catch{document.getElementById('guideBox').open=true;box.focus();box.setSelectionRange(0,box.value.length);say('Your browser blocked copying. The prompt is selected below, so copy it from there.')}
+};
+</script>
+</body>
+</html>

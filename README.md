@@ -8,12 +8,14 @@ Turn your New Year's resolutions into an interactive, personalized dashboard you
 
 ## Use it with any AI chat
 
+**Start here, on a phone or computer: https://hannahschwartz8.github.io/2027-resolution-builder/any-ai/**
+
 Works with a chat that can't open links or create files. The AI only asks the questions, so long chats are less likely to run out of room.
 
-1. Open [any-ai/year-goals-any-ai.md](any-ai/year-goals-any-ai.md), choose **Copy raw file**, and paste it into a new chat.
+1. On that page, choose **Copy the prompt** and paste it into a new chat.
 2. Answer one question at a time. After each goal the AI prints a save point. If the chat gets long or forgetful, start a new one, paste the guide again, then paste your latest save point.
 3. Approve your plan and copy the plan code the AI gives you.
-4. Open [any-ai/dashboard.html](any-ai/dashboard.html), choose **Download raw file**, and open the download in your browser. Paste the code and choose **Build my dashboard**. If a question was missed, the page tells you which one.
+4. Choose **Open my dashboard**, paste the code, and choose **Build my dashboard**. If a question was missed, the page tells you which one.
 
 An action that happens less than once a week still shows every week, so tick it only when it's due.
 
