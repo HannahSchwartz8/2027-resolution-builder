@@ -32,6 +32,7 @@ function draft(s){const a=s.answers,words=String(a.words||'').split(/[\s,;]+/).f
  schemaCheck(config,Schema);let normalized=Goals.validateConfig(config);schemaCheck(normalized,Schema);return normalized;
 }
 function approved(s){if(!s.complete||String(s.answers.approve).toLowerCase()!=='approve')throw Error('Explicit approval is required before building.');let state=Flow.restore(s);if(!state.complete)throw Error('Finish all questions and approve.');return draft(state)}
+function outcomeExample(category){const c=String(category||'');const choices=[[/faith|spirit|relig/i,'Memorize a small collection of meaningful passages and be able to recall them without prompts.'],[/wellness|fitness|health|exercise/i,'Complete a chosen walking or running distance comfortably and sustain a regular movement routine.'],[/career|work|professional/i,'Earn a role or complete a portfolio project that demonstrates a specific skill.'],[/education|learn|academic/i,'Finish a course or complete a project that demonstrates what you learned.'],[/financ|money|saving/i,'Build a savings buffer of an amount that fits your circumstances, or pay off a specific balance.'],[/relat|friend|family/i,'Build a dependable rhythm of connection with someone important and experience more meaningful conversations.'],[/creativ|art|writ/i,'Finish a polished creative project you could share with someone.'],[/adventure|travel/i,'Complete a meaningful trip or new experience you can realistically plan.'],[/service|volunt|community/i,'Complete a repeatable volunteer commitment or a concrete contribution to a cause.']];return choices.find(x=>x[0].test(c))?.[1]||'Complete one specific project or develop one observable skill that matters to you.'}
 function suggestion(s,step){let goal=step.goal||'',i=(step.goalIndex||1)-1,actions=list(s.answers[i+':actions']),t=topic(goal);
  if(step.field==='actions')return t[2].join('\n');
  if(step.field==='cadence')return ['2 | at a repeatable time','1 | after an existing routine','1 | on a weekly review day'].join('\n');
@@ -39,7 +40,7 @@ function suggestion(s,step){let goal=step.goal||'',i=(step.goalIndex||1)-1,actio
  if(step.field==='maximum')return 'If you have energy, add one extra session of '+(actions[0]||'your main action')+' without sacrificing rest.';
  if(step.field==='monthly')return 'Record completed '+(actions[0]||'actions')+' sessions and one real example of progress toward '+goal+'.';
  if(step.field==='june')return 'Choose a meaningful result you can actually observe by June 30, and review whether your routine is working. Leave unknown numbers blank.';
- if(step.field==='outcome')return 'Choose one observable year-end result in '+step.item+'.';
+ if(step.field==='outcome')return 'For '+step.item+', one possible result: '+outcomeExample(step.item)+' Adapt this to your own circumstances.';
  if(step.field==='motivation')return 'Consider what achieving this would change in your daily life.';
  if(step.key==='categories')return 'Choose one to three areas: faith, wellness, career, education, finances, relationships, creativity, adventure, service or personal growth.';
  if(step.key==='reflection')return 'Think of one lesson or decision you are glad you made in 2026.';
