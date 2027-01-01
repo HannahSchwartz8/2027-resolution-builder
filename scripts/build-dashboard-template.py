@@ -23,3 +23,18 @@ for file in ['engine.js','config.js','app.js']:
  h=h.replace(marker,replacement)
 assert '<script src=' not in h and '<link rel="stylesheet"' not in h
 (root/'dashboard-template.html').write_bytes(h.encode('utf8'))
+
+# Generate an embedded copy of the generic dashboard template for the deterministic
+# local interview. It is kept separate from the dashboard to avoid recursion.
+import json
+(root/'template-data.js').write_bytes(('window.DashboardTemplate = '+json.dumps(h,ensure_ascii=True).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')+';\n').encode('utf8'))
+q=(root/'quiz.html').read_bytes().decode('utf8')
+q=q.replace('<link rel="stylesheet" href="style.css">','<style>'+style+'</style>')
+q=q.replace('<a href="dashboard-template.html">Open dashboard</a>','')
+q=q.replace('<script src="engine.js"></script>','<script>window.STANDALONE_INTERVIEW=true;</script><script>'+(root/'engine.js').read_bytes().decode('utf8')+'</script>')
+for file in ['schema-runtime.js','quiz-state.js','quiz-plan.js','template-data.js','quiz-app.js']:
+ marker='<script src="'+file+'"></script>'
+ assert marker in q,file
+ q=q.replace(marker,'<script>'+(root/file).read_bytes().decode('utf8')+'</script>')
+assert '<script src=' not in q and '<link rel="stylesheet"' not in q
+(root/'interview-template.html').write_bytes(q.encode('utf8'))
