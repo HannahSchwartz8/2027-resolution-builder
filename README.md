@@ -6,19 +6,6 @@ Turn your New Year's resolutions into an interactive, personalized dashboard you
 - **Make a plan:** your AI assistant asks one question at a time and suggests specific, realistic actions, milestones and busy-week alternatives.
 - **Track your progress:** check off daily actions, see your year-long journey, and save weekly reflections and monthly and six-month check-ins.
 
-## Use it with any AI chat
-
-**Start here, on a phone or computer: https://hannahschwartz8.github.io/2027-resolution-builder/any-ai/**
-
-Works with a chat that can't open links or create files. The AI only asks the questions, so long chats are less likely to run out of room.
-
-1. On that page, choose **Copy the prompt** and paste it into a new chat.
-2. Answer one question at a time. After each goal the AI prints a save point. If the chat gets long or forgetful, start a new one, paste the guide again, then paste your latest save point.
-3. Approve your plan and copy the plan code the AI gives you.
-4. Choose **Open my dashboard**, paste the code, and choose **Build my dashboard**. If a question was missed, the page tells you which one.
-
-An action that happens less than once a week still shows every week, so tick it only when it's due.
-
 ## Get started in three steps
 
 1. **Open ChatGPT** and copy the prompt below into a new chat.
